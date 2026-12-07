@@ -18,7 +18,7 @@
       "first_seen_at_utc": "2026-12-03T18:14:03.892206+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-839266-2026",
-      "last_seen_at_utc": "2026-12-07T01:53:16.951792+00:00",
+      "last_seen_at_utc": "2026-12-07T11:37:21.730498+00:00",
       "notice_number": "839266-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -46,7 +46,7 @@
       "first_seen_at_utc": "2026-12-02T16:10:41.929292+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-836168-2026",
-      "last_seen_at_utc": "2026-12-07T01:53:16.951792+00:00",
+      "last_seen_at_utc": "2026-12-07T11:37:21.730498+00:00",
       "notice_number": "836168-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -74,7 +74,7 @@
       "first_seen_at_utc": "2026-11-30T01:27:52.958577+00:00",
       "geography_evidence": "unlocated_review_required",
       "id": "TED-829272-2026",
-      "last_seen_at_utc": "2026-12-07T01:53:16.951792+00:00",
+      "last_seen_at_utc": "2026-12-07T11:37:21.730498+00:00",
       "notice_number": "829272-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [],
@@ -100,7 +100,7 @@
       "first_seen_at_utc": "2026-11-24T00:54:41.435149+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-814428-2026",
-      "last_seen_at_utc": "2026-12-07T01:53:16.951792+00:00",
+      "last_seen_at_utc": "2026-12-07T11:37:21.730498+00:00",
       "notice_number": "814428-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -128,7 +128,7 @@
       "first_seen_at_utc": "2026-11-19T03:31:31.712352+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-805494-2026",
-      "last_seen_at_utc": "2026-12-07T01:53:16.951792+00:00",
+      "last_seen_at_utc": "2026-12-07T11:37:21.730498+00:00",
       "notice_number": "805494-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -156,7 +156,7 @@
       "first_seen_at_utc": "2026-11-16T13:55:23.745988+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-791336-2026",
-      "last_seen_at_utc": "2026-12-07T01:53:16.951792+00:00",
+      "last_seen_at_utc": "2026-12-07T11:37:21.730498+00:00",
       "notice_number": "791336-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -177,7 +177,7 @@
   "query": "buyer-country=GRC AND classification-cpv IN (45330000 45332000 45332200 45332300 45332400 90460000 90470000 90921000 90922000 90923000 90924000) AND publication-date>=20261107 SORT BY publication-date DESC",
   "raw_count": 8,
   "review_required": true,
-  "searched_at_utc": "2026-12-07T01:53:16.951792+00:00",
+  "searched_at_utc": "2026-12-07T11:37:21.730498+00:00",
   "service_counts": {
     "disinfection": 0,
     "drain_unblocking": 1,
