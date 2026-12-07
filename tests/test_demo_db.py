@@ -53,6 +53,30 @@ def records():
     ]
 
 
+def test_primary_selection_is_explicit_and_keeps_legacy_configuration(monkeypatch):
+    monkeypatch.setenv("BIOSHIELD_DEMO_SUPABASE_URL", demo_db.EXPECTED_URL)
+    monkeypatch.setenv("BIOSHIELD_DEMO_SUPABASE_PUBLISHABLE_KEY", "sb_publishable_demo_fixture")
+    monkeypatch.delenv("BIOSHIELD_PRIMARY_SUPABASE_URL", raising=False)
+    monkeypatch.delenv("BIOSHIELD_PRIMARY_SUPABASE_PUBLISHABLE_KEY", raising=False)
+    assert demo_db.configured_public_source()[2] == demo_db.EXPECTED_REF
+    monkeypatch.setenv("BIOSHIELD_PRIMARY_SUPABASE_URL", demo_db.PRIMARY_URL)
+    with pytest.raises(DemoDatabaseUnavailable):
+        demo_db.configured_public_source()
+    monkeypatch.setenv("BIOSHIELD_PRIMARY_SUPABASE_PUBLISHABLE_KEY", "sb_publishable_primary_fixture")
+    assert demo_db.configured_public_source()[2] == demo_db.PRIMARY_REF
+    result = report_from_rows(records(), source_ref=demo_db.PRIMARY_REF)
+    assert result['data_source'] == 'production_public_evidence_copy'
+    assert result['database_ref'] == demo_db.PRIMARY_REF
+    assert result['external_supabase_connected'] is True
+
+
+def test_rejects_wrong_primary_project_even_with_demo_configured(monkeypatch):
+    monkeypatch.setenv("BIOSHIELD_PRIMARY_SUPABASE_URL", "https://other.supabase.co")
+    monkeypatch.setenv("BIOSHIELD_PRIMARY_SUPABASE_PUBLISHABLE_KEY", "sb_publishable_fixture")
+    with pytest.raises(DemoDatabaseUnavailable):
+        demo_db.configured_public_source()
+
+
 def test_real_db_summary_has_three_independent_buyer_types():
     result = report_from_rows(records())
     assert result["demo_supabase_connected"] is True
@@ -185,3 +209,13 @@ def test_reddit_missing_or_future_post_date_fails_closed():
                      budget_eur_ex_vat=None)
         with pytest.raises(DemoDatabaseUnavailable):
             report_from_rows([row])
+
+
+def test_required_primary_never_falls_back_to_test(monkeypatch):
+    monkeypatch.setenv("BIOSHIELD_REQUIRE_PRIMARY", "1")
+    monkeypatch.setenv("BIOSHIELD_DEMO_SUPABASE_URL", demo_db.EXPECTED_URL)
+    monkeypatch.setenv("BIOSHIELD_DEMO_SUPABASE_PUBLISHABLE_KEY", "sb_publishable_demo_fixture")
+    monkeypatch.delenv("BIOSHIELD_PRIMARY_SUPABASE_URL", raising=False)
+    monkeypatch.delenv("BIOSHIELD_PRIMARY_SUPABASE_PUBLISHABLE_KEY", raising=False)
+    with pytest.raises(DemoDatabaseUnavailable):
+        demo_db.configured_public_source()

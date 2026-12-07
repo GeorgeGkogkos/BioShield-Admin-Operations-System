@@ -1,18 +1,17 @@
 """Read-only REDACTED public preview of independently verified BioShield requests.
 
 The server never fetches private lead records. It reads an intentionally minimal
-projection in the *second* Supabase sandbox with an existing publishable key.
+projection from the configured demo or production copy with a publishable key.
 No usernames, contact details, post text, exact address or source URLs are exposed.
 """
 import json
-import os
 from datetime import date, datetime, timedelta, timezone
 from urllib.error import HTTPError, URLError
 from urllib.parse import urlencode
 from urllib.request import Request, urlopen
 from zoneinfo import ZoneInfo
 
-from bioshield.demo_db import EXPECTED_URL
+from bioshield.demo_db import configured_public_source, DemoDatabaseUnavailable, PRIMARY_REF
 
 
 TABLE = "bioshield_verified_request_preview"
@@ -32,7 +31,7 @@ class PreviewUnavailable(RuntimeError):
     """No silent substitution of cached or fabricated findings."""
 
 
-def preview_from_rows(rows: list, today: date | None = None) -> dict:
+def preview_from_rows(rows: list, today: date | None = None, *, source_ref: str | None = None) -> dict:
     today = today or datetime.now(ZoneInfo("Europe/Athens")).date()
     if not isinstance(rows, list) or len(rows) > MAX_ROWS:
         raise PreviewUnavailable("Unexpected preview result size")
@@ -64,7 +63,7 @@ def preview_from_rows(rows: list, today: date | None = None) -> dict:
         })
     return {
         "status": "ok",
-        "source": "second_account_supabase_redacted_verified_requests",
+        "source": "production_supabase_redacted_verified_requests" if source_ref == PRIMARY_REF else "second_account_supabase_redacted_verified_requests",
         "count": len(output),
         "requests": output,
         "contactable_leads": 0,
@@ -76,10 +75,10 @@ def preview_from_rows(rows: list, today: date | None = None) -> dict:
 
 
 def fetch_verified_public_preview() -> dict:
-    base_url = os.environ.get("BIOSHIELD_DEMO_SUPABASE_URL", "").rstrip("/")
-    key = os.environ.get("BIOSHIELD_DEMO_SUPABASE_PUBLISHABLE_KEY", "")
-    if base_url != EXPECTED_URL or not key.startswith("sb_publishable_"):
-        raise PreviewUnavailable("Independent public preview is not configured")
+    try:
+        base_url, key, source_ref = configured_public_source()
+    except DemoDatabaseUnavailable as exc:
+        raise PreviewUnavailable("Public preview is not configured") from exc
     cutoff = datetime.now(ZoneInfo("Europe/Athens")).date() - timedelta(days=14)
     query = urlencode({
         "select": COLUMNS,
@@ -103,4 +102,4 @@ def fetch_verified_public_preview() -> dict:
         rows = json.loads(payload.decode("utf-8"))
     except (UnicodeError, ValueError) as exc:
         raise PreviewUnavailable("Invalid preview payload") from exc
-    return preview_from_rows(rows)
+    return preview_from_rows(rows, source_ref=source_ref)

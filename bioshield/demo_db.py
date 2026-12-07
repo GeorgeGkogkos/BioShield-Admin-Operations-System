@@ -1,8 +1,7 @@
-"""Read-only PostgreSQL Data API adapter for the *separate* BioShield demo project.
+"""Read-only PostgreSQL Data API adapter for public BioShield evidence.
 
-Public source metadata only. Never access the company's external/production
-Supabase, never use service-role keys, and never scrape, store or expose contacts.
-The publishable key remains in the Render environment, never Git.
+Public source metadata only, from either the original demo or an explicitly
+configured production copy. Never use service-role keys or expose contacts.
 """
 import json
 import os
@@ -15,6 +14,8 @@ from urllib.request import Request, urlopen
 
 EXPECTED_REF = "lbavrwknupfhdyelevto"
 EXPECTED_URL = f"https://{EXPECTED_REF}.supabase.co"
+PRIMARY_REF = "gykgmesyaegmmgbkhmtk"
+PRIMARY_URL = f"https://{PRIMARY_REF}.supabase.co"
 TABLE = "bioshield_demo_evidence"
 MAX_ROWS = 500
 MAX_RESPONSE_BYTES = 512_000
@@ -34,11 +35,23 @@ class DemoDatabaseUnavailable(RuntimeError):
     """Safe error without internal credentials or raw source data."""
 
 
-def fetch_public_demo() -> dict:
+def configured_public_source():
+    """Choose the production copy only when explicitly configured; never fall back silently."""
+    primary_url = os.environ.get("BIOSHIELD_PRIMARY_SUPABASE_URL", "").rstrip("/")
+    primary_key = os.environ.get("BIOSHIELD_PRIMARY_SUPABASE_PUBLISHABLE_KEY", "")
+    if primary_url or primary_key or os.environ.get("BIOSHIELD_REQUIRE_PRIMARY") == "1":
+        if primary_url != PRIMARY_URL or not primary_key.startswith("sb_publishable_"):
+            raise DemoDatabaseUnavailable("Production public evidence is not configured correctly")
+        return primary_url, primary_key, PRIMARY_REF
     base_url = os.environ.get("BIOSHIELD_DEMO_SUPABASE_URL", "").rstrip("/")
     key = os.environ.get("BIOSHIELD_DEMO_SUPABASE_PUBLISHABLE_KEY", "")
-    if base_url != EXPECTED_URL or not key or not key.startswith("sb_publishable_"):
+    if base_url != EXPECTED_URL or not key.startswith("sb_publishable_"):
         raise DemoDatabaseUnavailable("Demo Supabase is not configured")
+    return base_url, key, EXPECTED_REF
+
+
+def fetch_public_demo() -> dict:
+    base_url, key, source_ref = configured_public_source()
     query = urlencode({"select": COLUMNS, "order": "evidence_id.asc", "limit": MAX_ROWS + 1})
     request = Request(
         f"{base_url}/rest/v1/{TABLE}?{query}",
@@ -58,10 +71,10 @@ def fetch_public_demo() -> dict:
         raise DemoDatabaseUnavailable("Demo returned an invalid response") from exc
     if not isinstance(rows, list) or len(rows) > MAX_ROWS:
         raise DemoDatabaseUnavailable("Demo record count exceeded safety cap")
-    return report_from_rows(rows)
+    return report_from_rows(rows, source_ref=source_ref)
 
 
-def report_from_rows(rows: list[dict]) -> dict:
+def report_from_rows(rows: list[dict], source_ref: str = EXPECTED_REF) -> dict:
     seen: set[str] = set()
     tenders = []
     community_cases = []
@@ -173,9 +186,9 @@ def report_from_rows(rows: list[dict]) -> dict:
     observed = [str(row["observed_on"]) for row in rows if row.get("observed_on")]
     return {
         "version": "bio13_recent_reddit_demo_v1",
-        "data_source": "second_account_supabase_demo",
+        "data_source": "production_public_evidence_copy" if source_ref == PRIMARY_REF else "second_account_supabase_demo",
         "demo_supabase_connected": True,
-        "external_supabase_connected": False,
+        "external_supabase_connected": source_ref == PRIMARY_REF,
         "live_source_collection_enabled": False,
         "synthetic": False,
         "real_public_sources": True,
@@ -205,6 +218,6 @@ def report_from_rows(rows: list[dict]) -> dict:
         "tenders": tenders,
         "community_cases": community_cases,
         "business_requests": business_requests,
-        "database_ref": EXPECTED_REF,
+        "database_ref": source_ref,
         "read_only": True,
     }
