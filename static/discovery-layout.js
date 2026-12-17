@@ -1,4 +1,5 @@
 /* BIO-30: presentation-only discovery filters; no private/source crawling. */
+import { listingScanPreviewMarkup } from './listing-scan-preview.js';
 const linkText=(value,esc)=>esc(value||'—');
 
 export function overviewRecentNotices(ted,esc){
@@ -29,6 +30,7 @@ export function overviewSnapshot({ted,entry,newIds,pilot,esc,fmt,summary}){
     '<small>Μόνο μετά από έγκυρη σύγκριση στον ίδιο browser</small></article>',
     '<article><span>Δημόσια τεκμήρια demo</span><strong id="bio-overview-demo-count">'+saved+'</strong>',
     '<small>Ιστορικές δημόσιες πηγές · όχι νέοι πελάτες</small></article></div>',
+    listingScanPreviewMarkup(esc),
     '<div class="bio-overview-recent"><div class="bio-overview-section-head">',
     '<h2>Τελευταίες δημοσιεύσεις TED</h2>',
     '<a href="/admin/operations/discovery" data-bio-tab="discovery">Προβολή ανακαλύψεων ›</a></div>',
