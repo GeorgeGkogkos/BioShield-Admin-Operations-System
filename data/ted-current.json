@@ -1,10 +1,40 @@
 {
   "confirmed_contactable_private_leads": 0,
-  "count": 6,
+  "count": 7,
   "discovery_clock_semantics": "first_seen_at_utc tracks initial observation in hourly snapshot since this feature; publication-date is a separate official field",
   "freshness_days": 30,
   "notes": "Official TED publication metadata only. No claim of tender eligibility, open bidding status, private customer demand or comprehensive Greek coverage.",
   "notices": [
+    {
+      "audience_segment": "public_sector",
+      "buyer": "ΔΗΜΟΣ ΝΑΞΟΥ ΚΑΙ ΜΚ",
+      "contact_eligible": false,
+      "country": "Ελλάδα",
+      "cpv_codes": [
+        "90921000",
+        "90922000"
+      ],
+      "current_eligibility_verified": false,
+      "evidence_level": "official_ted_metadata",
+      "first_seen_at_utc": "2026-12-24T03:18:45.317467+00:00",
+      "geography_evidence": "official_ted_performance_nuts",
+      "id": "TED-902215-2026",
+      "last_seen_at_utc": "2026-12-24T03:18:45.317467+00:00",
+      "notice_number": "902215-2026",
+      "official_total_value_eur": null,
+      "place_of_performance_nuts": [
+        "EL422"
+      ],
+      "published_on": "2026-12-24",
+      "qualification": "official_notice_review_required",
+      "service_codes": [
+        "disinfection",
+        "pest_control"
+      ],
+      "source_url": "https://ted.europa.eu/en/notice/-/detail/902215-2026",
+      "title": "Ελλάδα – Κλάδεμα δένδρων – «Εργασίες Συντήρησης Πρασίνου έτους 2027»",
+      "worksite_exact_address_verified": false
+    },
     {
       "audience_segment": "public_sector",
       "buyer": "ΠΕΡΙΦΕΡΕΙΑ ΑΤΤΙΚΗΣ -Δ/ΝΣΗ ΟΙΚΟΝΟΜΙΚΩΝ ΔΥΤΙΚΟΥ ΤΟΜΕΑ ΑΘΗΝΩΝ",
@@ -18,7 +48,7 @@
       "first_seen_at_utc": "2026-12-21T02:10:14.235865+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-886380-2026",
-      "last_seen_at_utc": "2026-12-23T23:00:02.336065+00:00",
+      "last_seen_at_utc": "2026-12-24T03:18:45.317467+00:00",
       "notice_number": "886380-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -46,7 +76,7 @@
       "first_seen_at_utc": "2026-12-08T02:04:02.176756+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-852795-2026",
-      "last_seen_at_utc": "2026-12-23T23:00:02.336065+00:00",
+      "last_seen_at_utc": "2026-12-24T03:18:45.317467+00:00",
       "notice_number": "852795-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -76,7 +106,7 @@
       "first_seen_at_utc": "2026-12-03T18:14:03.892206+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-839266-2026",
-      "last_seen_at_utc": "2026-12-23T23:00:02.336065+00:00",
+      "last_seen_at_utc": "2026-12-24T03:18:45.317467+00:00",
       "notice_number": "839266-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -104,7 +134,7 @@
       "first_seen_at_utc": "2026-12-02T16:10:41.929292+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-836168-2026",
-      "last_seen_at_utc": "2026-12-23T23:00:02.336065+00:00",
+      "last_seen_at_utc": "2026-12-24T03:18:45.317467+00:00",
       "notice_number": "836168-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -132,7 +162,7 @@
       "first_seen_at_utc": "2026-11-30T01:27:52.958577+00:00",
       "geography_evidence": "unlocated_review_required",
       "id": "TED-829272-2026",
-      "last_seen_at_utc": "2026-12-23T23:00:02.336065+00:00",
+      "last_seen_at_utc": "2026-12-24T03:18:45.317467+00:00",
       "notice_number": "829272-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [],
@@ -158,7 +188,7 @@
       "first_seen_at_utc": "2026-11-24T00:54:41.435149+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-814428-2026",
-      "last_seen_at_utc": "2026-12-23T23:00:02.336065+00:00",
+      "last_seen_at_utc": "2026-12-24T03:18:45.317467+00:00",
       "notice_number": "814428-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -176,14 +206,14 @@
   ],
   "provider": "EU TED official search API",
   "provider_url": "https://docs.ted.europa.eu/api/latest/search.html",
-  "query": "buyer-country=GRC AND classification-cpv IN (45330000 45332000 45332200 45332300 45332400 90460000 90470000 90921000 90922000 90923000 90924000) AND publication-date>=20261123 SORT BY publication-date DESC",
-  "raw_count": 9,
+  "query": "buyer-country=GRC AND classification-cpv IN (45330000 45332000 45332200 45332300 45332400 90460000 90470000 90921000 90922000 90923000 90924000) AND publication-date>=20261124 SORT BY publication-date DESC",
+  "raw_count": 10,
   "review_required": true,
-  "searched_at_utc": "2026-12-23T23:00:02.336065+00:00",
+  "searched_at_utc": "2026-12-24T03:18:45.317467+00:00",
   "service_counts": {
-    "disinfection": 1,
+    "disinfection": 2,
     "drain_unblocking": 1,
-    "pest_control": 4,
+    "pest_control": 5,
     "plumbing": 0,
     "rodent_control": 0
   },
