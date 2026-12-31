@@ -7,6 +7,34 @@
   "notices": [
     {
       "audience_segment": "public_sector",
+      "buyer": "ΔΗΜΟΣ ΑΜΑΡΟΥΣΙΟΥ",
+      "contact_eligible": false,
+      "country": "Ελλάδα",
+      "cpv_codes": [
+        "90922000"
+      ],
+      "current_eligibility_verified": false,
+      "evidence_level": "official_ted_metadata",
+      "first_seen_at_utc": "2026-12-31T02:45:35.879495+00:00",
+      "geography_evidence": "official_ted_performance_nuts",
+      "id": "TED-911182-2026",
+      "last_seen_at_utc": "2026-12-31T02:45:35.879495+00:00",
+      "notice_number": "911182-2026",
+      "official_total_value_eur": null,
+      "place_of_performance_nuts": [
+        "EL301"
+      ],
+      "published_on": "2026-12-31",
+      "qualification": "official_notice_review_required",
+      "service_codes": [
+        "pest_control"
+      ],
+      "source_url": "https://ted.europa.eu/en/notice/-/detail/911182-2026",
+      "title": "Ελλάδα – Υπηρεσίες κοπής δένδρων – ΥΠΗΡΕΣΙΕΣ ΟΛΟΚΛΗΡΩΜΕΝΗΣ ΔΙΑΧΕΙΡΙΣΗΣ ΚΑΙ ΣΥΝΤΗΡΗΣΗΣ ΑΣΤΙΚΟΥ ΠΡΑΣΙΝΟΥ",
+      "worksite_exact_address_verified": false
+    },
+    {
+      "audience_segment": "public_sector",
       "buyer": "ΔΗΜΟΣ ΖΑΚΥΝΘΟΥ",
       "contact_eligible": false,
       "country": "Ελλάδα",
@@ -18,7 +46,7 @@
       "first_seen_at_utc": "2026-12-29T02:26:32.241644+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-907261-2026",
-      "last_seen_at_utc": "2026-12-30T22:08:17.572448+00:00",
+      "last_seen_at_utc": "2026-12-31T02:45:35.879495+00:00",
       "notice_number": "907261-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -47,7 +75,7 @@
       "first_seen_at_utc": "2026-12-24T03:18:45.317467+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-902215-2026",
-      "last_seen_at_utc": "2026-12-30T22:08:17.572448+00:00",
+      "last_seen_at_utc": "2026-12-31T02:45:35.879495+00:00",
       "notice_number": "902215-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -76,7 +104,7 @@
       "first_seen_at_utc": "2026-12-21T02:10:14.235865+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-886380-2026",
-      "last_seen_at_utc": "2026-12-30T22:08:17.572448+00:00",
+      "last_seen_at_utc": "2026-12-31T02:45:35.879495+00:00",
       "notice_number": "886380-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -104,7 +132,7 @@
       "first_seen_at_utc": "2026-12-08T02:04:02.176756+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-852795-2026",
-      "last_seen_at_utc": "2026-12-30T22:08:17.572448+00:00",
+      "last_seen_at_utc": "2026-12-31T02:45:35.879495+00:00",
       "notice_number": "852795-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -134,7 +162,7 @@
       "first_seen_at_utc": "2026-12-03T18:14:03.892206+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-839266-2026",
-      "last_seen_at_utc": "2026-12-30T22:08:17.572448+00:00",
+      "last_seen_at_utc": "2026-12-31T02:45:35.879495+00:00",
       "notice_number": "839266-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -162,7 +190,7 @@
       "first_seen_at_utc": "2026-12-02T16:10:41.929292+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-836168-2026",
-      "last_seen_at_utc": "2026-12-30T22:08:17.572448+00:00",
+      "last_seen_at_utc": "2026-12-31T02:45:35.879495+00:00",
       "notice_number": "836168-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -176,40 +204,14 @@
       "source_url": "https://ted.europa.eu/en/notice/-/detail/836168-2026",
       "title": "Ελλάδα – Λειτουργία σταθμού επεξεργασίας λυμάτων – Λειτουργία & Συντήρηση Περιφερειακών Εγκαταστάσεων Επεξεργασίας Λυμάτων & Εφαρμογή της Μεθόδου της Βιοεξυγίανσης",
       "worksite_exact_address_verified": false
-    },
-    {
-      "audience_segment": "public_sector",
-      "buyer": "ΠΕΡΙΦΕΡΕΙΑ ΑΤΤΙΚΗΣ -Δ/ΝΣΗ ΟΙΚΟΝΟΜΙΚΩΝ ΔΥΤΙΚΟΥ ΤΟΜΕΑ ΑΘΗΝΩΝ",
-      "contact_eligible": false,
-      "country": "Ελλάδα",
-      "cpv_codes": [
-        "90922000"
-      ],
-      "current_eligibility_verified": false,
-      "evidence_level": "official_ted_metadata",
-      "first_seen_at_utc": "2026-11-30T01:27:52.958577+00:00",
-      "geography_evidence": "unlocated_review_required",
-      "id": "TED-829272-2026",
-      "last_seen_at_utc": "2026-12-30T22:08:17.572448+00:00",
-      "notice_number": "829272-2026",
-      "official_total_value_eur": null,
-      "place_of_performance_nuts": [],
-      "published_on": "2026-11-30",
-      "qualification": "official_notice_review_required",
-      "service_codes": [
-        "pest_control"
-      ],
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/829272-2026",
-      "title": "Ελλάδα – Υπηρεσίες καταπολέμησης επιβλαβών εντόμων – Ανάθεση εργασιών για την καταπολέμηση των κουνουπιών στην Περιφέρεια Αττική (πλην των Π.Ε Ανατολικής Αττικής και Νήσων) κατά την τριετία 2024-2026",
-      "worksite_exact_address_verified": false
     }
   ],
   "provider": "EU TED official search API",
   "provider_url": "https://docs.ted.europa.eu/api/latest/search.html",
-  "query": "buyer-country=GRC AND classification-cpv IN (45330000 45332000 45332200 45332300 45332400 90460000 90470000 90921000 90922000 90923000 90924000) AND publication-date>=20261130 SORT BY publication-date DESC",
+  "query": "buyer-country=GRC AND classification-cpv IN (45330000 45332000 45332200 45332300 45332400 90460000 90470000 90921000 90922000 90923000 90924000) AND publication-date>=20261201 SORT BY publication-date DESC",
   "raw_count": 10,
   "review_required": true,
-  "searched_at_utc": "2026-12-30T22:08:17.572448+00:00",
+  "searched_at_utc": "2026-12-31T02:45:35.879495+00:00",
   "service_counts": {
     "disinfection": 3,
     "drain_unblocking": 1,
