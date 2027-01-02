@@ -1,6 +1,6 @@
 {
   "confirmed_contactable_private_leads": 0,
-  "count": 7,
+  "count": 6,
   "discovery_clock_semantics": "first_seen_at_utc tracks initial observation in hourly snapshot since this feature; publication-date is a separate official field",
   "freshness_days": 30,
   "notes": "Official TED publication metadata only. No claim of tender eligibility, open bidding status, private customer demand or comprehensive Greek coverage.",
@@ -18,7 +18,7 @@
       "first_seen_at_utc": "2026-12-31T02:45:35.879495+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-911182-2026",
-      "last_seen_at_utc": "2027-01-01T23:42:15.122885+00:00",
+      "last_seen_at_utc": "2027-01-02T06:25:52.061464+00:00",
       "notice_number": "911182-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -46,7 +46,7 @@
       "first_seen_at_utc": "2026-12-29T02:26:32.241644+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-907261-2026",
-      "last_seen_at_utc": "2027-01-01T23:42:15.122885+00:00",
+      "last_seen_at_utc": "2027-01-02T06:25:52.061464+00:00",
       "notice_number": "907261-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -75,7 +75,7 @@
       "first_seen_at_utc": "2026-12-24T03:18:45.317467+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-902215-2026",
-      "last_seen_at_utc": "2027-01-01T23:42:15.122885+00:00",
+      "last_seen_at_utc": "2027-01-02T06:25:52.061464+00:00",
       "notice_number": "902215-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -104,7 +104,7 @@
       "first_seen_at_utc": "2026-12-21T02:10:14.235865+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-886380-2026",
-      "last_seen_at_utc": "2027-01-01T23:42:15.122885+00:00",
+      "last_seen_at_utc": "2027-01-02T06:25:52.061464+00:00",
       "notice_number": "886380-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -132,7 +132,7 @@
       "first_seen_at_utc": "2026-12-08T02:04:02.176756+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-852795-2026",
-      "last_seen_at_utc": "2027-01-01T23:42:15.122885+00:00",
+      "last_seen_at_utc": "2027-01-02T06:25:52.061464+00:00",
       "notice_number": "852795-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -162,7 +162,7 @@
       "first_seen_at_utc": "2026-12-03T18:14:03.892206+00:00",
       "geography_evidence": "official_ted_performance_nuts",
       "id": "TED-839266-2026",
-      "last_seen_at_utc": "2027-01-01T23:42:15.122885+00:00",
+      "last_seen_at_utc": "2027-01-02T06:25:52.061464+00:00",
       "notice_number": "839266-2026",
       "official_total_value_eur": null,
       "place_of_performance_nuts": [
@@ -176,45 +176,17 @@
       "source_url": "https://ted.europa.eu/en/notice/-/detail/839266-2026",
       "title": "Ελλάδα – Υπηρεσίες καταπολέμησης επιβλαβών εντόμων – ΚΑΤΑΠΟΛΕΜΗΣΗ ΚΟΥΝΟΥΠΙΩΝ ΣΤΗΝ ΠΕΡΙΦΕΡΕΙΑΚΗ ΕΝΟΤΗΤΑ ΝΗΣΩΝ",
       "worksite_exact_address_verified": false
-    },
-    {
-      "audience_segment": "public_sector",
-      "buyer": "Δημοτική Επιχείρηση Ύδρευσης Αποχέτευσης Δήμου Ρόδου (ΔΕΥΑΡ)",
-      "contact_eligible": false,
-      "country": "Ελλάδα",
-      "cpv_codes": [
-        "90470000"
-      ],
-      "current_eligibility_verified": false,
-      "evidence_level": "official_ted_metadata",
-      "first_seen_at_utc": "2026-12-02T16:10:41.929292+00:00",
-      "geography_evidence": "official_ted_performance_nuts",
-      "id": "TED-836168-2026",
-      "last_seen_at_utc": "2027-01-01T23:42:15.122885+00:00",
-      "notice_number": "836168-2026",
-      "official_total_value_eur": null,
-      "place_of_performance_nuts": [
-        "EL421"
-      ],
-      "published_on": "2026-12-02",
-      "qualification": "official_notice_review_required",
-      "service_codes": [
-        "drain_unblocking"
-      ],
-      "source_url": "https://ted.europa.eu/en/notice/-/detail/836168-2026",
-      "title": "Ελλάδα – Λειτουργία σταθμού επεξεργασίας λυμάτων – Λειτουργία & Συντήρηση Περιφερειακών Εγκαταστάσεων Επεξεργασίας Λυμάτων & Εφαρμογή της Μεθόδου της Βιοεξυγίανσης",
-      "worksite_exact_address_verified": false
     }
   ],
   "provider": "EU TED official search API",
   "provider_url": "https://docs.ted.europa.eu/api/latest/search.html",
-  "query": "buyer-country=GRC AND classification-cpv IN (45330000 45332000 45332200 45332300 45332400 90460000 90470000 90921000 90922000 90923000 90924000) AND publication-date>=20261202 SORT BY publication-date DESC",
-  "raw_count": 10,
+  "query": "buyer-country=GRC AND classification-cpv IN (45330000 45332000 45332200 45332300 45332400 90460000 90470000 90921000 90922000 90923000 90924000) AND publication-date>=20261203 SORT BY publication-date DESC",
+  "raw_count": 9,
   "review_required": true,
-  "searched_at_utc": "2027-01-01T23:42:15.122885+00:00",
+  "searched_at_utc": "2027-01-02T06:25:52.061464+00:00",
   "service_counts": {
     "disinfection": 3,
-    "drain_unblocking": 1,
+    "drain_unblocking": 0,
     "pest_control": 4,
     "plumbing": 0,
     "rodent_control": 0
